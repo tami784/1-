@@ -17,7 +17,7 @@ Obsidian/X保存/
    └─ Muse/_Muse用まとめ.md     ← Muse は「Xの保存取り込んで」でここを読む
    │ ③Claude Code に「Xの保存取り込んで」と頼むと Google ドライブにもコピー
    ▼
-Google ドライブ「Obsidian/X保存」
+Google ドライブ「99_オブシディアン/ナレッジ/X保存」
 ```
 
 ---
@@ -40,7 +40,7 @@ X には「ブックマークを書き出す」ボタンが無いので、付属
 - **GitHub に置く（自動で取り込まれる）**：このリポジトリの `x-bookmarks/inbox/` を開き、
   「Add file → Upload files」で JSON をアップロード → 「Commit changes」。
   数分で `Obsidian/X保存/` にノートができます。
-- **Google ドライブに置く**：ドライブの `Obsidian/X保存/inbox` フォルダに入れて、
+- **Google ドライブに置く**：ドライブの `99_オブシディアン/ナレッジ/X保存/inbox` フォルダに入れて、
   Claude Code に「Xの保存取り込んで」と頼む。
 
 何度書き出しても大丈夫です。取り込み済みのポストは自動で飛ばします。
