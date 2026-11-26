@@ -1,0 +1,214 @@
+{
+  "checked_at": "2026-11-26",
+  "claude_code_version_seen": "2.1.332",
+  "note": "古い書き方の検出ルール。refresh モードで更新する。trust: A=公式ドキュメント, B=ローカルで動作確認済み。X・ブログ由来の未確認情報は patterns に入れず watch に置く。",
+  "patterns": [
+    {
+      "id": "MODEL-RETIRED",
+      "severity": "error",
+      "scope": "all",
+      "regex": "\\bclaude-(?:3(?:-[57])?-(?:opus|sonnet|haiku)|(?:opus|sonnet|haiku)-3(?:-[57])?|2\\.[01]|instant-1(?:\\.\\d)?)\\b|\\bclaude-opus-4-1\\b|\\bclaude-(?:opus|sonnet)-4(?:-0|-20250514)?(?![-\\w]|\\.\\d)",
+      "message": "引退済みのモデルIDが残っている（呼び出すとAPIエラー）",
+      "fix": "用途に合わせて claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5 に置き換える",
+      "trust": "A",
+      "source": "claude-api skill: shared/models.md (Retired Models, cached 2026-11-03)",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "MODEL-DEPRECATED",
+      "severity": "warn",
+      "scope": "all",
+      "regex": "\\bclaude-sonnet-4-5(?:-20250929)?(?![-\\w]|\\.\\d)|\\bclaude-mythos-preview\\b",
+      "message": "非推奨モデル（claude-sonnet-4-5 は 2026-11-30 に引退予定）",
+      "fix": "claude-sonnet-5-5 へ（mythos-preview は claude-mythos-5-2 / claude-fable-5-2）",
+      "trust": "A",
+      "source": "claude-api skill: shared/models.md (Deprecated Models)",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "MODEL-DATE-SUFFIX",
+      "severity": "error",
+      "scope": "all",
+      "regex": "\\bclaude-(?:opus|sonnet|haiku|fable|mythos)-5(?:-\\d)?-20\\d{6}\\b",
+      "message": "現行モデルIDに日付サフィックスを付けている（存在しないID）",
+      "fix": "日付を外す（例: claude-opus-5-5）",
+      "trust": "A",
+      "source": "claude-api skill: Current Models",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "MODEL-OLD-GEN",
+      "severity": "info",
+      "scope": "all",
+      "regex": "\\bclaude-(?:opus-4-[5-8]|sonnet-4-6|haiku-4-5)\\b|\\bclaude-(?:opus|sonnet)-5(?![-\\w]|\\.\\d)|\\bclaude-fable-5(?:-1)?(?![-\\w]|\\.\\d)",
+      "message": "動くが最新世代ではないモデルID",
+      "fix": "特に理由がなければ claude-opus-5-5 / claude-sonnet-5-5 / claude-haiku-5-5 / claude-fable-5-2 へ",
+      "trust": "A",
+      "source": "claude-api skill: Current Models (cached 2026-11-03)",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "API-BUDGET-TOKENS",
+      "severity": "warn",
+      "scope": "all",
+      "regex": "\\bbudget_tokens\\b",
+      "message": "budget_tokens は現行モデル（Opus 5.5 / Sonnet 5.5 / Fable 5.2 など）で 400 エラー",
+      "fix": "thinking: {type: \"adaptive\"} と output_config.effort で調整する",
+      "trust": "A",
+      "source": "claude-api skill: Thinking & Effort",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "API-SAMPLING-PARAMS",
+      "severity": "warn",
+      "scope": "code",
+      "regex": "[\"']?\\b(?:temperature|top_p|top_k)\\b[\"']?\\s*[=:]\\s*[\\d.]",
+      "message": "temperature/top_p/top_k は API バージョン 2026-10-21 以降、全モデルで 400",
+      "fix": "パラメータを削除し、必要ならプロンプトや effort で調整する",
+      "trust": "A",
+      "source": "claude-api skill: Thinking & Effort (2026-10-21)",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "API-OUTPUT-FORMAT",
+      "severity": "info",
+      "scope": "code",
+      "regex": "\\boutput_format\\s*[=:]",
+      "message": "output_format パラメータは非推奨",
+      "fix": "output_config: {format: {...}} を使う",
+      "trust": "A",
+      "source": "claude-api skill: Architecture",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "API-OLD-BETA",
+      "severity": "info",
+      "scope": "all",
+      "regex": "files-api-2025-04-14|skills-2025-10-02|fine-grained-tool-streaming-2025-05-14|client\\.beta\\.(?:files|skills)\\b",
+      "message": "正式版になった機能の古いベータ指定",
+      "fix": "client.files / client.skills を使い、ベータヘッダーを外す",
+      "trust": "A",
+      "source": "claude-api skill: API Drift",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "API-OLD-WEB-TOOL",
+      "severity": "info",
+      "scope": "all",
+      "regex": "web_search_20250305|web_fetch_20250910",
+      "message": "Web検索/取得ツールの旧版",
+      "fix": "現行モデルでは web_search_20260209 / web_fetch_20260209（Vertex は旧版のまま）",
+      "trust": "A",
+      "source": "claude-api skill: Server Tools",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "MCP-SSE",
+      "severity": "warn",
+      "scope": "all",
+      "regex": "[\"']type[\"']\\s*:\\s*[\"']sse[\"']|--transport\\s+sse\\b",
+      "message": "MCP の SSE 接続は非推奨",
+      "fix": "サーバーが対応していれば HTTP（\"type\": \"http\"）に切り替える",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/en/mcp",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "CC-TOOL-SEARCH-OFF",
+      "severity": "warn",
+      "scope": "all",
+      "regex": "ENABLE_TOOL_SEARCH[\"'\\s]*[=:]\\s*[\"']?false",
+      "message": "ツール検索をオフにすると MCP ツール定義が全部最初から読み込まれ、コンテキストを圧迫する",
+      "fix": "ENABLE_TOOL_SEARCH を削除（既定=遅延読み込み）か auto / auto:N にする",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/en/mcp",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "CC-THINKING-TOKENS",
+      "severity": "info",
+      "scope": "all",
+      "regex": "\\bMAX_THINKING_TOKENS\\b",
+      "message": "MAX_THINKING_TOKENS は固定予算モデルにしか効かない（適応型モデルは無視）",
+      "fix": "/effort や skill の effort: で調整する",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/en/costs",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "CC-LEGACY-COMMANDS",
+      "severity": "info",
+      "scope": "text",
+      "regex": "\\.claude/commands/",
+      "message": ".claude/commands/ は旧方式（動くが、新機能はスキル側に入る）",
+      "fix": ".claude/skills/<name>/SKILL.md に移す",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/en/skills",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "DOCS-OLD-URL",
+      "severity": "info",
+      "scope": "all",
+      "regex": "docs\\.anthropic\\.com/(?:en/)?docs/(?:claude-code|agents-and-tools/claude-code)",
+      "message": "Claude Code ドキュメントの旧URL",
+      "fix": "https://code.claude.com/docs/ の該当ページに差し替える",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/llms.txt",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "PROMPT-OLD-TECHNIQUE",
+      "severity": "info",
+      "scope": "text",
+      "regex": "(?i)think step[- ]by[- ]step|<scratchpad>|ステップバイステップで考え",
+      "message": "古いモデル向けのプロンプト技法（現行モデルは自分で思考する）",
+      "fix": "削除するか、何を確認してほしいかを具体的に書く",
+      "trust": "A",
+      "source": "claude-api skill: shared/prompt-audit.md (Group 1)",
+      "added": "2026-11-26"
+    },
+    {
+      "id": "SEC-SECRET",
+      "severity": "error",
+      "scope": "all",
+      "regex": "sk-ant-[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|xox[abpr]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|ntn_[A-Za-z0-9]{30,}",
+      "message": "秘密情報（APIキー/トークン）の直書き",
+      "fix": "すぐにキーを無効化・再発行し、環境変数（${VAR}）やシークレット設定に移す",
+      "trust": "A",
+      "source": "security best practice",
+      "mask": true,
+      "added": "2026-11-26"
+    },
+    {
+      "id": "PATH-HARDCODED",
+      "severity": "warn",
+      "scope": "all",
+      "regex": "/Users/[^/\\s\"'`]+/|/home/[^/\\s\"'`]+/|[A-Z]:\\\\\\\\?Users\\\\\\\\?",
+      "message": "個人環境の絶対パス（別のPC・クラウドで壊れる）",
+      "fix": "${CLAUDE_SKILL_DIR} / ${CLAUDE_PROJECT_DIR} / 相対パスにする",
+      "trust": "A",
+      "source": "https://code.claude.com/docs/en/skills (string substitutions)",
+      "added": "2026-11-26"
+    }
+  ],
+  "error_hints": [
+    {"id": "missing-command", "regex": "(?i)command not found|is not recognized as an internal|not found in PATH|spawn \\S+ ENOENT", "hint": "必要なコマンドが入っていない。スキル冒頭に存在チェックと導入手順を書くか、標準で入っているコマンドに置き換える"},
+    {"id": "missing-module", "regex": "(?i)ModuleNotFoundError|No module named|Cannot find module|ERR_MODULE_NOT_FOUND", "hint": "ライブラリ未導入。標準ライブラリで書き直すか、必要パッケージと導入コマンドをスキルに明記する"},
+    {"id": "missing-file", "regex": "(?i)ENOENT|No such file or directory|FileNotFoundError|does not exist", "hint": "パス違い。${CLAUDE_SKILL_DIR} や相対パスを使い、実行前に存在確認を入れる"},
+    {"id": "permission", "regex": "(?i)Permission denied|EACCES|EPERM|Operation not permitted", "hint": "権限不足。書き込み先を作業フォルダ内に変える、chmod +x、または allowed-tools を見直す"},
+    {"id": "auth", "regex": "(?i)\\b40[13]\\b|unauthori[sz]ed|forbidden|invalid[_ ]token|token (?:has )?expired|authentication failed", "hint": "認証切れ・権限なし。コネクタ/MCP を再接続、トークンを更新"},
+    {"id": "rate-limit", "regex": "(?i)\\b429\\b|rate.?limit|too many requests|overloaded|\\b529\\b", "hint": "レート制限。呼び出しをまとめる・件数を絞る・間隔を空ける"},
+    {"id": "timeout", "regex": "(?i)timed? ?out|ETIMEDOUT|deadline exceeded", "hint": "タイムアウト。処理を分割する、対象件数を絞る、MCP_TOOL_TIMEOUT を見直す"},
+    {"id": "network", "regex": "(?i)ECONNREFUSED|ENOTFOUND|getaddrinfo|network is unreachable|proxy|ECONNRESET", "hint": "接続先に届かない。URL・サーバー起動・ネットワーク許可（クラウド環境は許可ホスト設定）を確認"},
+    {"id": "format", "regex": "(?i)SyntaxError|JSONDecodeError|Unexpected token|invalid json|YAMLError", "hint": "形式エラー。入出力形式の指示を見直し、スクリプト側で検証してから処理する"},
+    {"id": "too-large", "regex": "(?i)exceeds? (?:the )?maximum|too large|token limit|output too long|MAX_MCP_OUTPUT_TOKENS", "hint": "結果が大きすぎる。件数制限・ページング・要約してから渡す"},
+    {"id": "not-found-name", "regex": "(?i)not found in marketplace|Unknown (?:skill|tool)|No such tool", "hint": "名前の不一致。スキル名・ツール名・インストールIDを確認（古い名前が残っていないか）"},
+    {"id": "nonzero-exit", "regex": "(?i)exit(?:ed)? (?:with )?(?:code|status) [1-9]|returned non-zero", "hint": "コマンド失敗。!`cmd` 注入なら末尾に || true、手順なら失敗時の分岐を書く"}
+  ],
+  "watch": [
+    {"date": "2026-11-26", "claim": "v2.1.299 以降、20万トークン超のアイドル会話は1時間のキャッシュ切れ前に自動要約される（/config の Idle compaction でオフ）", "source": "https://x.com/wanerfu/article/2113511840118612012", "status": "未確認（X）"},
+    {"date": "2026-11-26", "claim": "重いスキルは context: fork にするとメインのキャッシュを汚さない", "source": "X 投稿（検索結果の要約）", "status": "一部公式と一致（context: fork は公式）。キャッシュ効果は未確認"},
+    {"date": "2026-11-26", "claim": "サードパーティ製 ccusage / context-mode でトークン使用量を可視化・削減できる", "source": "https://x.com/charliejhills/status/2063245785932968135", "status": "未確認（コミュニティ製）"}
+  ]
+}

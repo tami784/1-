@@ -1,0 +1,30 @@
+{
+  "description": "skill-care: ツールの失敗を記録し、点検が必要なときだけセッション開始時に1行で知らせる",
+  "hooks": {
+    "PostToolUseFailure": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-care/scripts/errlog.py\"",
+            "async": true,
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-care/scripts/nudge.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
