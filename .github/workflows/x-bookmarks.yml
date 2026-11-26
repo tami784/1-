@@ -1,0 +1,46 @@
+# x-bookmarks/inbox/ に書き出しファイルを置くと、自動で取り込んで Obsidian/X保存/ にノートを作る
+name: Xの保存を取り込む
+
+on:
+  push:
+    paths:
+      - "x-bookmarks/inbox/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: x-bookmarks-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 必要なものを入れる
+        run: pip install -r x-bookmarks/requirements.txt
+
+      - name: 取り込む
+        env:
+          # リポジトリの Settings → Secrets and variables → Actions に登録すると解説付きになる（無くても動く）
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python3 x-bookmarks/import_bookmarks.py
+
+      - name: ノートを保存する
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Obsidian x-bookmarks
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "Xの保存を取り込み（自動）"
+            git push
+          fi
