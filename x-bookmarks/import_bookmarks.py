@@ -213,12 +213,14 @@ SCHEMA = {
         "beginner_explanation": {"type": "string", "description": "初心者向けのかみくだいた説明。たとえ話を1つ入れる"},
         "steps": {"type": "array", "items": {"type": "string"}, "description": "ポストが言っているやり方の手順。無ければ空配列"},
         "requirements_and_caveats": {"type": "string", "description": "必要なもの・お金がかかるか・注意点・リスク"},
+        "what_changes": {"type": "string", "description": "取り入れると、ユーザーの環境の何がどう変わるか。何も変わらないなら「何も変わりません」と書く"},
+        "effort_cost_risk": {"type": "string", "description": "「手間：小／お金：なし／リスク：なし」の形で1行"},
         "recommendation": {"type": "string", "enum": ["おすすめ", "場合による", "なくてもよさそう"]},
         "recommendation_reason": {"type": "string", "description": "おすすめ度の理由（1〜2文）"},
     },
     "required": [
         "target", "title", "one_liner", "what_you_can_do", "beginner_explanation", "steps",
-        "requirements_and_caveats", "recommendation", "recommendation_reason",
+        "requirements_and_caveats", "what_changes", "effort_cost_risk", "recommendation", "recommendation_reason",
     ],
     "additionalProperties": False,
 }
@@ -327,6 +329,7 @@ def render_note(item: dict, target: str, ex: dict | None, today: str) -> tuple[s
         body += [f"{i}. {s}" for i, s in enumerate(ex["steps"], 1)] or ["ポストに具体的な手順は書かれていません。"]
         body += ["", "## 必要なもの・お金・注意点", ex["requirements_and_caveats"], ""]
         body += ["## 取り入れるべき？", f"**{ex['recommendation']}** — {ex['recommendation_reason']}", ""]
+        body += ["## 反映するとどうなる？", ex["what_changes"], "", f"**{ex['effort_cost_risk']}**", ""]
     else:
         body += [
             "## 解説",
@@ -380,27 +383,42 @@ def rebuild_indexes(today: str) -> None:
     lines = [
         "---", f"updated: {today}", "---",
         "# X保存 — 判断待ち一覧", "",
-        "各ノートを開いて、プロパティ「判断」を **反映する / 見送り / 保留** に書き換えてください。",
-        "この一覧は取り込みのたびに自動で作り直されます。", "",
+        "## この一覧の見かた",
+        "- **「判断」を選んだだけでは、何も変わりません。** あなたの Muse や Claude の設定が、勝手に変わることはありません。",
+        "- **反映する** ＝「やる」と決める。そのあと、AI が手順を1つずつ一緒に進めます。",
+        "- **見送り** ＝ やらない。この一覧から外れます。",
+        "- **保留** ＝ あとで考える。",
+        "- 迷ったら、AI に「3番と5番は反映、ほかは見送り」のように番号で伝えれば、AI がノートの「判断」を書き換えます。", "",
     ]
+    n = 0
     for target in TARGETS:
         group = sorted((p for p, fm in notes if fm.get("対象") == target), key=lambda p: p.name)
         pending = [p for p in group if read_frontmatter(p).get("判断", "未判断") == "未判断"]
-        lines += [f"## {target}（未判断 {len(pending)} / 全 {len(group)}）"]
+        lines += [f"## {target}（未判断 {len(pending)} / 全 {len(group)}）", ""]
         for p in pending:
+            n += 1
             fm = read_frontmatter(p)
-            rec = f" — {fm['おすすめ度']}" if fm.get("おすすめ度") else ""
-            lines.append(f"- [[{target}/{p.stem}]]{rec}")
+            text = p.read_text(encoding="utf-8")
+            title = (re.search(r"^# (.*)$", text, re.M) or [None, p.stem])[1]
+            lines.append(f"### {n}. [[{target}/{p.stem}|{title}]]")
+            one = section(text, "ひとことで")
+            chg = section(text, "反映するとどうなる？")
+            if one:
+                lines.append(f"- **ひとこと**：{one}")
+            if chg:
+                lines.append("- **反映するとどうなる？**：" + chg.replace("\n\n", "\n  "))
+            if fm.get("おすすめ度"):
+                lines.append(f"- **おすすめ度**：{fm['おすすめ度']}")
+            if "続きの確認が必要" in text:
+                lines.append("- ⚠ 続き（返信）の確認が必要です")
+            lines.append(f"- [Xで開く]({fm.get('url', '')})")
+            lines.append("")
         decided = [p for p in group if p not in pending]
         if decided:
-            lines.append("")
-            lines.append("<details><summary>判断済み</summary>")
-            lines.append("")
+            lines += ["<details><summary>判断済み</summary>", ""]
             for p in decided:
                 lines.append(f"- [[{target}/{p.stem}]] — {read_frontmatter(p).get('判断')}")
-            lines.append("")
-            lines.append("</details>")
-        lines.append("")
+            lines += ["", "</details>", ""]
     (BASE / "_判断待ち一覧.md").write_text("\n".join(lines), encoding="utf-8")
 
     # Muse は GitHub 連携でこの 1 ファイルだけ読めばよいようにまとめる
