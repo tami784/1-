@@ -54,6 +54,8 @@ KEYWORDS = {
     ],
 }
 
+CONTINUES_RE = re.compile(r"返信|リプ|スレ|👇|↓|続き|コメント欄|詳しくは|作り方は|設定方法")
+
 MODEL = os.environ.get("X_BOOKMARKS_MODEL", "claude-opus-5-5")
 
 
@@ -332,6 +334,13 @@ def render_note(item: dict, target: str, ex: dict | None, today: str) -> tuple[s
             "",
         ]
     who = f"{item['author_name']} (@{item['author_handle']})" if item["author_name"] else f"@{item['author_handle']}"
+    if CONTINUES_RE.search(item["text"]):
+        body += [
+            "> [!warning] 続きの確認が必要",
+            "> このポストは、返信やスレッド（続きの投稿）に本題がある可能性があります。"
+            "ここに取り込めているのは1つ目のポストだけです。Xで開いて、続きを確認してください。",
+            "",
+        ]
     body += ["## 元のポスト", f"投稿者: {who}", ""]
     quoted = item["text"] or "（本文なし）"
     body += ["> " + line if line else ">" for line in quoted.splitlines()]
