@@ -1,0 +1,246 @@
+{
+  "source": "x-likes-export",
+  "exported_at": "2026-11-30T04:32:21.061Z",
+  "count": 18,
+  "items": [
+    {
+      "id": "2127037196247204347",
+      "url": "https://x.com/studio_yebisu/status/2127037196247204347",
+      "author_name": "StudioYebisu",
+      "author_handle": "studio_yebisu",
+      "created_at": "2026-11-29T13:49:20.000Z",
+      "text": "ガチ個人的な開発ライフハックの話なんだけど\nもうAIが本当にうまいこと自律的に実装してくれるから、ほぼほぼ丸投げがかなりの大部分ではできるけど\n\n結局、目視確認。これはマジ必要じゃん？",
+      "links": [],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126929236464390351",
+      "url": "https://x.com/iibu_jp/status/2126929236464390351",
+      "author_name": "イーブ",
+      "author_handle": "iibu_jp",
+      "created_at": "2026-11-29T06:40:21.000Z",
+      "text": "考えすぎて何も始まらない人、これ一回やってほしい…！\n頭の中を順番なしでMuseにぜんぶ喋るだけ\n\n14個に分かれて、「これやってたら思い出す物」同士が線でつながる\nどこから手をつけても、寄り道しながら最後は全部終わる地図になった\n\n効率厨なのに生活が非効率な人ほど、ハマると思う",
+      "links": [],
+      "media": [],
+      "truncated": false
+    },
+    {
+      "id": "2126945345674637639",
+      "url": "https://x.com/kalipusitkk/status/2126945345674637639",
+      "author_name": "0x保安Jun",
+      "author_handle": "kalipusitkk",
+      "created_at": "2026-11-29T07:44:21.000Z",
+      "text": "MuseとGeminiを別々に使うのはもう終わり、直結させるのが最強です！！！\n\nGoogle公式の無料枠で「Gemini 4」をMuseに直結したら、50種類以上の最新モデルが使い放題になり、画像生成から動画解析まで一気通貫の最強ワークスペースが完成しました ",
+      "links": [
+        {
+          "text": "Google AI Studio",
+          "href": "https://t.co/lEJkVakEi1"
+        }
+      ],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126903896287379903",
+      "url": "https://x.com/iru_cection/status/2126903896287379903",
+      "author_name": "いる科（Cちゃん）",
+      "author_handle": "iru_cection",
+      "created_at": "2026-11-29T04:59:39.000Z",
+      "text": "imozuruのX調査特化版『imozuru X』をリリースしました！\nX上の一次投稿だけを安全にたどって検証・保存する、完全読み取り専用のAgent Skillです！\n\n■ 研究ベースの7軸検索\nXの検索は噂や当事者の発信だけに偏りやすいため、SNS情報探索・検証の研究を7つの検索軸へ落とし込みました",
+      "links": [],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126878252136558841",
+      "url": "https://x.com/okapi_fukugyo/status/2126878252136558841",
+      "author_name": "おかぴ｜AIニュース解説",
+      "author_handle": "okapi_fukugyo",
+      "created_at": "2026-11-29T03:17:45.000Z",
+      "text": "やばい、画面が垢抜けた\n\nMuseにUIのスキルを入れたら、作るSpaceの仕上がりが別物になりました！\n\nそれが「better-ui」。GitHubでスター12,900超えの無料スキル（MITライセンス）です。",
+      "links": [],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126669618420822167",
+      "url": "https://x.com/kalipusitkk/status/2126669618420822167",
+      "author_name": "0x保安Jun",
+      "author_handle": "kalipusitkk",
+      "created_at": "2026-11-28T13:28:43.000Z",
+      "text": "9割の人がMuseを全く使いこなせていません！！！\n\nMuseにこのオープンソースの記憶整理スキル「**memory-curator**」を入れたら、使い込んでゴチャゴチャだった記憶の矛盾が完全に消えて、AIが使うほど自分好みに育つようになりました ",
+      "links": [
+        {
+          "text": "GitHub - Rick-newbit/memory-curator: 给 AI 助手的长期记忆整理 skill — organize an AI assistant's long-term...",
+          "href": "https://t.co/L7ieYChhQl"
+        }
+      ],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126101472634880110",
+      "url": "https://x.com/shota7180/status/2126101472634880110",
+      "author_name": "木内翔大＠SHIFT AI代表「日本をAI先進国に」𝕏",
+      "author_handle": "shota7180",
+      "created_at": "2026-11-26T23:51:06.000Z",
+      "text": "Obsidian、AIエージェント向けの公式コネクターを提供開始！\n\nClaudeやChatGPT、Grok Bot、Hermesなどで同じナレッジベースを共有可能に。\n\nAIエージェントの切り替えや相互連携ができ、作成したデータはオープンなファイル形式でローカルに保存されます。\n\nストレージ容量の制限もありません。",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYFt2yKWwAASETr?format=jpg&name=small",
+        "https://pbs.twimg.com/media/HX_87NJa0AAjyLT?format=jpg&name=240x240"
+      ],
+      "truncated": false
+    },
+    {
+      "id": "2126281097575268815",
+      "url": "https://x.com/TiagerBao/status/2126281097575268815",
+      "author_name": "旺旺",
+      "author_handle": "TiagerBao",
+      "created_at": "2026-11-27T11:44:52.000Z",
+      "text": "A 1-hour recording can be transcribed in under 1 minute, with automatic speaker identification.\n\nWhisperX, an open-source project with over 25.7K stars on GitHub, builds on OpenAI Whisper to address transcription speed, timestamp accuracy, and speaker identification.\n\nKey",
+      "links": [
+        {
+          "text": "GitHub - m-bain/whisperX: WhisperX: Automatic Speech Recognition with Word-level Timestamps (&...",
+          "href": "https://t.co/hCks8ANQba"
+        }
+      ],
+      "media": [],
+      "truncated": true
+    },
+    {
+      "id": "2126305682982924688",
+      "url": "https://x.com/Jonnyhlkw/status/2126305682982924688",
+      "author_name": "Jonny（X最真诚的人）",
+      "author_handle": "Jonnyhlkw",
+      "created_at": "2026-11-27T13:22:34.000Z",
+      "text": "Holy fucking shit!! Muse comes with a 3% ultra-clean residential IP \n\nSwitch to Environment 2\n\nTested it in a cloud browser, and it straight-up works miracles\n\nThe native residential IP is insanely stable\n\nThe contrast is off the charts:\n\n Regular environment vs Environment",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYIlc5GasAAFr2M?format=jpg&name=small",
+        "https://pbs.twimg.com/media/HYIle8Na4AAArfC?format=jpg&name=small"
+      ],
+      "truncated": true
+    },
+    {
+      "id": "2126572298052538823",
+      "url": "https://x.com/ai_300/status/2126572298052538823",
+      "author_name": "鈴木@アナログ営業会社を100日後にAIで売上を300％にする人",
+      "author_handle": "ai_300",
+      "created_at": "2026-11-28T07:02:00.000Z",
+      "text": "これは地味にヤバい\nMuseのチャット管理が一気に楽になる\nメインで会話するのは最初の1往復だけ\n\n2往復目からサイドチャットに自動移行\n毎回「＋」ボタンを押す必要すらない\nプロンプト1つでチャット管理を自動化できる\n\n設定方法とプロンプトは",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYJny58bgAAXCtQ?format=jpg&name=small",
+        "https://pbs.twimg.com/media/HX4w0qUbIAASJLl?format=jpg&name=240x240"
+      ],
+      "truncated": true
+    },
+    {
+      "id": "2126466939958739116",
+      "url": "https://x.com/iphonekatsuyoo/status/2126466939958739116",
+      "author_name": "あにすぽ｜iPhone×ショートカット",
+      "author_handle": "iphonekatsuyoo",
+      "created_at": "2026-11-28T00:03:20.000Z",
+      "text": "↓の応用で、\n複数AIに同時に質問できるショートカットってのを雑に試験中。\n\n雑にリンク置いておくので、どなたかもっと良い感じにできたら共有してください\n\n\nhttps://\nicloud.com/shortcuts/ab98\n19a8df3d4499abf08fb532825e72\n…",
+      "links": [
+        {
+          "text": "https://\nicloud.com/shortcuts/ab98\n19a8df3d4499abf08fb532825e72\n…",
+          "href": "https://t.co/bu6cS0CW8m"
+        }
+      ],
+      "media": [
+        "https://pbs.twimg.com/media/HYK6UKab0AAgHUP?format=jpg&name=900x900",
+        "https://pbs.twimg.com/media/HXtNhOJaMAAr3nh?format=jpg&name=240x240"
+      ],
+      "truncated": false
+    },
+    {
+      "id": "2126244387009228815",
+      "url": "https://x.com/Haru_fire_0123/status/2126244387009228815",
+      "author_name": "ぽよん",
+      "author_handle": "Haru_fire_0123",
+      "created_at": "2026-11-27T09:19:00.000Z",
+      "text": "AIをある程度使いこなせるようになった人には、プログラミングが苦手でもGitHubとCloudflareの基礎は学んでほしい。\n\nできることが一気に増えるし、AIを活用するのがもっと楽しくなる。",
+      "links": [],
+      "media": [],
+      "truncated": false
+    },
+    {
+      "id": "2126458561417121890",
+      "url": "https://x.com/tetumemo/status/2126458561417121890",
+      "author_name": "テツメモ｜AI図解×検証｜Newsletter",
+      "author_handle": "tetumemo",
+      "created_at": "2026-11-27T23:30:03.000Z",
+      "text": "これ、便利そうだな、\nClaude Codeにウェブのデータを取らせたいのに、有料APIの上限とアクセス制限の壁で止まる人の困りごとに、無料で回せる道具が出た\n\nZichaoさんが、オープンソースのScraplingをClaude Codeへ入れた話を紹介した",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYKyyw2bYAAUbp1?format=jpg&name=small"
+      ],
+      "truncated": true
+    },
+    {
+      "id": "2125884752754577846",
+      "url": "https://x.com/gota_bara/status/2125884752754577846",
+      "author_name": "Gota",
+      "author_handle": "gota_bara",
+      "created_at": "2026-11-26T09:29:56.000Z",
+      "text": "MuseにもとりあえずTinder式のスワイプの承認UI追加して使ってるけど、体験良き！\n\nAIエージェントに任せる承認UIはこれで良さげ！",
+      "links": [],
+      "media": [],
+      "truncated": false
+    },
+    {
+      "id": "2126321530657464745",
+      "url": "https://x.com/tetumemo/status/2126321530657464745",
+      "author_name": "テツメモ｜AI図解×検証｜Newsletter",
+      "author_handle": "tetumemo",
+      "created_at": "2026-11-27T14:25:32.000Z",
+      "text": "おお～！Museマスターのまめ_りんごさんから、『Museの教科書』級のまとめ”第2弾”が出てる～！\n\nMuseをさわってて、まめ_りんごさんを知らない人はモグリじゃないかって思うほど実践と検証が素晴らしいです\n\n前回と合わせて、Muse初心者から深堀りしたい人向けにガッツリ役立ちますよ～！",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYH-W1Ha4AAeRN0?format=jpg&name=small"
+      ],
+      "truncated": false
+    },
+    {
+      "id": "2125946523888587223",
+      "url": "https://x.com/DropMiin/status/2125946523888587223",
+      "author_name": "miin l 本体",
+      "author_handle": "DropMiin",
+      "created_at": "2026-11-26T13:35:24.000Z",
+      "text": "Museの効率化\nメインでのチャットがつづくと履歴が増えて重くなる。新規の話題はサイドチャットから使いたいけどスマホだと毎回＋ボタンを押すのが面倒ですよね...",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYDgfM1a0AA9MXa?format=jpg&name=small"
+      ],
+      "truncated": true
+    },
+    {
+      "id": "2125717181468180968",
+      "url": "https://x.com/29meat_ai/status/2125717181468180968",
+      "author_name": "にく",
+      "author_handle": "29meat_ai",
+      "created_at": "2026-11-25T22:24:04.000Z",
+      "text": "【速報】ちょっと待ってちょっと待って！！みんなOpus 5.6が来るかどうかってソワソワしてたのに、その前にとんでもないのが来たんだが！？\n\nずっと「米国限定・ウェイトリスト制で日本からはまだ触れない」って言われてたAnthropicの自律型AIエージェント「Claude Duet」。",
+      "links": [],
+      "media": [
+        "https://pbs.twimg.com/media/HYAMJ03bUAArVmg?format=jpg&name=small",
+        "https://pbs.twimg.com/media/HYAMJ0wa0AAua27?format=jpg&name=small"
+      ],
+      "truncated": true
+    },
+    {
+      "id": "2121195746003386731",
+      "url": "https://x.com/GASsuke4u/status/2121195746003386731",
+      "author_name": "こーすけ先生",
+      "author_handle": "GASsuke4u",
+      "created_at": "2026-11-13T10:57:30.000Z",
+      "text": "「作業している動画を渡すだけで、勝手に手順書を作ってくれたら最高なのに」\n\n過去に作ったツールを最新の「Gemini 4 Carbon」でアップデートしてみたら、ちょっと驚くレベルのものが出来上がりました！\n\n新しく公開した『G-Manual",
+      "links": [],
+      "media": [],
+      "truncated": true
+    }
+  ]
+}
