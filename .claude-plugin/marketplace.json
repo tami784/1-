@@ -1,0 +1,14 @@
+{
+  "name": "tami784-tools",
+  "description": "tami784 の Claude Code 用プラグイン",
+  "owner": {
+    "name": "tami784"
+  },
+  "plugins": [
+    {
+      "name": "skill-care",
+      "source": "./plugins/skill-care",
+      "description": "スキル・CLAUDE.md・MCP接続の点検と自己改修（古い書き方の検出・軽量化・失敗の記録・最新情報の取り込み）"
+    }
+  ]
+}

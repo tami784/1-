@@ -1,0 +1,9 @@
+{
+  "name": "skill-care",
+  "version": "0.1.0",
+  "description": "スキル・CLAUDE.md・MCP接続の点検と自己改修。古い書き方の検出、使用量の軽量化、繰り返す失敗の記録と原因特定、最新情報の取り込みを、提案→承認→適用の流れで行う。",
+  "author": {
+    "name": "tami784"
+  },
+  "keywords": ["skills", "maintenance", "audit", "context", "mcp"]
+}
